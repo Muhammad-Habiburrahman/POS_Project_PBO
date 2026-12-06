@@ -1,5 +1,6 @@
-package gui_smester3;
+package gui_smester3.Projek_POS_PBO;
 
+import gui_smester3.KioskService;
 import gui_smester3.KioskService.CartItem;
 import gui_smester3.KioskService.Category;
 import gui_smester3.KioskService.ItemCustomization;
@@ -2287,7 +2288,6 @@ public class POSCafe extends JFrame {
             g2.setStroke(new BasicStroke(selected && enabled ? 1.6f : 1.0f));
             g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 10, 10);
 
-            // Indikator titik radio modern di kiri
             int dotX = 12;
             int dotY = (getHeight() - 14) / 2;
             if (!enabled) {
@@ -2546,10 +2546,16 @@ public class POSCafe extends JFrame {
             return ASSET_CACHE.get(fileName);
         }
         BufferedImage loaded = null;
+        String pkgPath = POSCafe.class.getPackageName().replace('.', '/');
         try {
             String[] classpathCandidates = {
+                    "asset/" + fileName,
+                    "assets/" + fileName,
+                    (pkgPath.isEmpty() ? "" : "/" + pkgPath) + "/asset/" + fileName,
+                    (pkgPath.isEmpty() ? "" : "/" + pkgPath) + "/assets/" + fileName,
+                    "/gui_smester3/Projek_POS_PBO/asset/" + fileName,
                     "/gui_smester3/asset/" + fileName,
-                    "/gui_smester3/" + fileName
+                    fileName
             };
             for (String cp : classpathCandidates) {
                 URL url = POSCafe.class.getResource(cp);
@@ -2559,9 +2565,13 @@ public class POSCafe extends JFrame {
                 }
             }
             if (loaded == null) {
+                String srcPrefix = pkgPath.isEmpty() ? "src/" : "src/" + pkgPath + "/";
                 String[] fileCandidates = {
+                        srcPrefix + "asset/" + fileName,
+                        srcPrefix + "assets/" + fileName,
+                        srcPrefix + fileName,
+                        "src/gui_smester3/Projek_POS_PBO/asset/" + fileName,
                         "src/gui_smester3/asset/" + fileName,
-                        "src/gui_smester3/" + fileName,
                         "asset/" + fileName,
                         fileName
                 };
